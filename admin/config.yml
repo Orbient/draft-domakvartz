@@ -3,6 +3,8 @@ backend:
   name: github
   repo: Orbient/draft-domakvartz
   branch: main
+  # вход только по токену: кнопке «Войти через GitHub» нужен свой сервер авторизации, в демо его нет
+  auth_methods: [token]
   commit_messages:
     update: "Админка: изменено «{{path}}»"
     uploadMedia: "Админка: загружено фото «{{path}}»"
