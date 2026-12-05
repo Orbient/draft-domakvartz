@@ -269,8 +269,8 @@ dialog::backdrop{background:rgba(28,27,25,.45)}
 .hb b{font-family:var(--display);font-weight:500;font-size:clamp(24px,2vw,30px);line-height:1.05}
 .hb i{font-family:var(--display);font-size:clamp(17px,1.35vw,20px);color:var(--ink-2);line-height:1.25}
 .hb .p{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:16px;font-size:var(--fs-s);font-weight:500}
-.hb .p span{font-size:18px;transition:transform .2s}
-.hb:hover .p span{transform:translateX(3px)}
+.hb .p span:last-child{font-size:18px;transition:transform .2s}
+.hb:hover .p span:last-child{transform:translateX(3px)}
 
 /* ---------- Факты ---------- */
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,56px);padding-block:clamp(56px,6vw,88px)}
@@ -555,11 +555,11 @@ body.clean footer .ask{background:none;color:inherit}
   </div>
 
   <nav class="band" aria-label="Что изготавливаем">
-    <a class="hb" href="#calc" data-type="kitchen"><b>Кухни</b><i>столешницы и фартуки</i><span class="p">от 18 000 ₽/м² <span>→</span></span></a>
-    <a class="hb" href="#calc" data-type="island"><b>Острова</b><i>с подгибом камня до пола</i><span class="p">от 18 000 ₽/м² <span>→</span></span></a>
-    <a class="hb" href="#calc" data-type="bath"><b>Ванные</b><i>столешницы и умывальники</i><span class="p">от 18 000 ₽/м² <span>→</span></span></a>
-    <a class="hb" href="#calc" data-type="sill"><b>Подоконники</b><i>любой глубины</i><span class="p">от 6 000 ₽/пог. м <span>→</span></span></a>
-    <a class="hb" href="#products"><b>Мойки</b><i>из того же камня</i><span class="p">от 28 000 ₽ <span>→</span></span></a>
+    <a class="hb" href="#calc" data-type="kitchen"><b>Кухни</b><i>столешницы и фартуки</i><span class="p"><span data-p="stone">от 18 000 ₽/м²</span> <span>→</span></span></a>
+    <a class="hb" href="#calc" data-type="island"><b>Острова</b><i>с подгибом камня до пола</i><span class="p"><span data-p="stone">от 18 000 ₽/м²</span> <span>→</span></span></a>
+    <a class="hb" href="#calc" data-type="bath"><b>Ванные</b><i>столешницы и умывальники</i><span class="p"><span data-p="stone">от 18 000 ₽/м²</span> <span>→</span></span></a>
+    <a class="hb" href="#calc" data-type="sill"><b>Подоконники</b><i>любой глубины</i><span class="p"><span data-p="sill">от 6 000 ₽/пог. м</span> <span>→</span></span></a>
+    <a class="hb" href="#products"><b>Мойки</b><i>из того же камня</i><span class="p"><span data-p="sink">от 28 000 ₽</span> <span>→</span></span></a>
   </nav>
 </header>
 
@@ -583,37 +583,37 @@ body.clean footer .ask{background:none;color:inherit}
     <ul class="tiles">
       <li class="tile">
         <img src="img/kitchen-u-bq2600-1600.webp" srcset="img/kitchen-u-bq2600-800.webp 800w, img/kitchen-u-bq2600-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Угловая кухонная столешница из светлого кварца" width="1600" height="896" loading="lazy">
-        <div class="tile-t"><h3>Кухонные столешницы</h3><span class="pr">от 18 000 ₽/м²</span></div>
+        <div class="tile-t"><h3>Кухонные столешницы</h3><span class="pr" data-p="stone">от 18 000 ₽/м²</span></div>
         <p>Прямые, угловые и П-образные. Вырезы под мойку и варочную панель, проточки для стока воды, кромка прямая или с фаской.</p>
         <a class="go" href="#calc" data-type="kitchen">Рассчитать <span>→</span></a>
       </li>
       <li class="tile">
         <img src="img/island-waterfall-1600.webp" srcset="img/island-waterfall-800.webp 800w, img/island-waterfall-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Кухонный остров с подгибом кварца до пола" width="1600" height="986" loading="lazy">
-        <div class="tile-t"><h3>Острова и барные стойки</h3><span class="pr">от 18 000 ₽/м²</span></div>
+        <div class="tile-t"><h3>Острова и барные стойки</h3><span class="pr" data-p="stone">от 18 000 ₽/м²</span></div>
         <p>Камень спускается по торцам до пола. Угол собираем под 45°, чтобы прожилка переходила на боковину без разрыва.</p>
         <a class="go" href="#calc" data-type="island">Рассчитать <span>→</span></a>
       </li>
       <li class="tile">
         <img src="img/bath-vanity-bq3603-1600.webp" srcset="img/bath-vanity-bq3603-800.webp 800w, img/bath-vanity-bq3603-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Столешница из кварца в ванной с двумя раковинами" width="1400" height="1400" loading="lazy">
-        <div class="tile-t"><h3>Столешницы в ванную</h3><span class="pr">от 18 000 ₽/м²</span></div>
+        <div class="tile-t"><h3>Столешницы в ванную</h3><span class="pr" data-p="stone">от 18 000 ₽/м²</span></div>
         <p>Под накладные и встраиваемые раковины, подвесные и на тумбе. Кварц не боится воды и не темнеет от влаги.</p>
         <a class="go" href="#calc" data-type="bath">Рассчитать <span>→</span></a>
       </li>
       <li class="tile">
         <img src="img/work-integrated-sink-1600.webp" srcset="img/work-integrated-sink-800.webp 800w, img/work-integrated-sink-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Мойка, выполненная из того же кварца, что и столешница" width="965" height="1200" loading="lazy">
-        <div class="tile-t"><h3>Мойки из кварца</h3><span class="pr"><span class="ask" data-q="Цена интегрированной мойки из кварца — от какой суммы? Сейчас стоит 28 000 ₽ условно.">от 28 000 ₽</span></span></div>
+        <div class="tile-t"><h3>Мойки из кварца</h3><span class="pr"><span class="ask" data-q="Цена интегрированной мойки из кварца — от какой суммы? Сейчас стоит 28 000 ₽ условно." data-p="sink">от 28 000 ₽</span></span></div>
         <p>Чаша склеивается из того же камня, что и столешница. Нет щели между мойкой и столешницей, где копится грязь.</p>
         <a class="go" href="#contacts">Узнать цену <span>→</span></a>
       </li>
       <li class="tile">
         <img src="img/countertop-bq8220-1600.webp" srcset="img/countertop-bq8220-800.webp 800w, img/countertop-bq8220-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Белая кварцевая поверхность с мойкой и варочной панелью" width="1600" height="1066" loading="lazy">
-        <div class="tile-t"><h3>Подоконники и столы</h3><span class="pr"><span class="ask" data-q="Цена подоконника за погонный метр (при глубине 300 мм)? Сейчас 6 000 ₽ — проверьте.">от 6 000 ₽/пог. м</span></span></div>
+        <div class="tile-t"><h3>Подоконники и столы</h3><span class="pr"><span class="ask" data-q="Цена подоконника за погонный метр (при глубине 300 мм)? Сейчас 6 000 ₽ — проверьте." data-p="sill">от 6 000 ₽/пог. м</span></span></div>
         <p>Подоконники любой глубины, обеденные и журнальные столы, полки и ступени.</p>
         <a class="go" href="#calc" data-type="sill">Рассчитать <span>→</span></a>
       </li>
       <li class="tile">
         <img src="img/work-backsplash-1600.webp" srcset="img/work-backsplash-800.webp 800w, img/work-backsplash-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Фартук и столешница из одного кварца с крупными прожилками" width="1400" height="1050" loading="lazy">
-        <div class="tile-t"><h3>Фартуки и облицовка</h3><span class="pr">от 18 000 ₽/м²</span></div>
+        <div class="tile-t"><h3>Фартуки и облицовка</h3><span class="pr" data-p="stone">от 18 000 ₽/м²</span></div>
         <p>Фартук из того же камня, что и столешница, облицовка стен в ванной и вокруг камина.</p>
         <a class="go" href="#calc" data-type="kitchen">Рассчитать <span>→</span></a>
       </li>
@@ -897,37 +897,58 @@ body.clean footer .ask{background:none;color:inherit}
   var $ = function(id){ return document.getElementById(id); };
   var fmt = function(n){ return new Intl.NumberFormat('ru-RU').format(Math.round(n/100)*100) + ' ₽'; };
 
-  /* ---- Декоры: по фото клиента, названия и группы условные ---- */
+  /* ---- Цены и декоры. Здесь значения по умолчанию; свежие страница берёт из data/prices.json и data/stones.json — их меняет админка (/admin/) ---- */
+  var PRICES = {stone:{g1:18000, g2:22000, g3:23000, g4:25000}, items:{sink:28000, sill:6000},
+    works:{edge_straight:1200, edge_shaped:2200, sink_cut:4500, hob_cut:3500, drain:3000, install:7000}};
   var STONES = [
-    {code:'6700', name:'Калакатта светлая', desc:'Белый фон, крупные серые прожилки', group:3, img:'img/sink-calacatta', alt:'Мойка в столешнице из светлого кварца с прожилками'},
-    {code:'BQ2600', name:'Белый мрамор', desc:'Светлый фон, мелкий серый рисунок', group:1, img:'img/kitchen-u-bq2600', alt:'П-образная кухня со столешницей из светлого кварца'},
-    {code:'BQ2605', name:'Карарра', desc:'Мягкие серые прожилки по белому', group:2, img:'img/table-bq2605', alt:'Обеденный стол из кварца с мраморным рисунком'},
-    {code:'BQ8220', name:'Белый с крапом', desc:'Ровный белый, лёгкая серая крапка', group:1, img:'img/countertop-bq8220', alt:'Белая столешница из кварца с мойкой и варочной панелью'},
-    {code:'BQ8430', name:'Белый шёлк', desc:'Почти однотонный, тонкий рисунок', group:2, img:'img/island-bq8430', alt:'Остров с подгибом из белого кварца'},
-    {code:'BQ2607', name:'Бетон', desc:'Серый, фактура архитектурного бетона', group:2, img:'img/countertop-bq2607', alt:'Серая кварцевая столешница с варочной панелью'},
-    {code:'BQ3603', name:'Песок', desc:'Тёплый бежевый, однотонный', group:1, img:'img/bath-vanity-bq3603', alt:'Бежевая кварцевая столешница в ванной с двумя раковинами'},
-    {code:'Nero', name:'Чёрный с белой жилой', desc:'Глубокий чёрный, яркие белые прожилки', group:4, img:'img/work-nero-backsplash', alt:'Чёрная кварцевая столешница с белыми прожилками'}
+    {code:'6700', name:'Калакатта светлая', desc:'Белый фон, крупные серые прожилки', group:3, photo:'/img/sink-calacatta-1600.webp', alt:'Мойка в столешнице из светлого кварца с прожилками'},
+    {code:'BQ2600', name:'Белый мрамор', desc:'Светлый фон, мелкий серый рисунок', group:1, photo:'/img/kitchen-u-bq2600-1600.webp', alt:'П-образная кухня со столешницей из светлого кварца'},
+    {code:'BQ2605', name:'Карарра', desc:'Мягкие серые прожилки по белому', group:2, photo:'/img/table-bq2605-1600.webp', alt:'Обеденный стол из кварца с мраморным рисунком'},
+    {code:'BQ8220', name:'Белый с крапом', desc:'Ровный белый, лёгкая серая крапка', group:1, photo:'/img/countertop-bq8220-1600.webp', alt:'Белая столешница из кварца с мойкой и варочной панелью'},
+    {code:'BQ8430', name:'Белый шёлк', desc:'Почти однотонный, тонкий рисунок', group:2, photo:'/img/island-bq8430-1600.webp', alt:'Остров с подгибом из белого кварца'},
+    {code:'BQ2607', name:'Бетон', desc:'Серый, фактура архитектурного бетона', group:2, photo:'/img/countertop-bq2607-1600.webp', alt:'Серая кварцевая столешница с варочной панелью'},
+    {code:'BQ3603', name:'Песок', desc:'Тёплый бежевый, однотонный', group:1, photo:'/img/bath-vanity-bq3603-1600.webp', alt:'Бежевая кварцевая столешница в ванной с двумя раковинами'},
+    {code:'Nero', name:'Чёрный с белой жилой', desc:'Глубокий чёрный, яркие белые прожилки', group:4, photo:'/img/work-nero-backsplash-1600.webp', alt:'Чёрная кварцевая столешница с белыми прожилками'}
   ];
-  var GROUP_PRICE = {1:18000, 2:22000, 3:23000, 4:25000};
+  var nf = function(n){ return new Intl.NumberFormat('ru-RU').format(n); };
+  var gp = function(g){ return PRICES.stone['g'+g]; };
+  /* у своих фото есть версии 400/800/1600, загруженное через админку — одним файлом */
+  function pics(p){
+    p = String(p || '').replace(/^\//, '');
+    var m = p.match(/^(.*)-1600\.webp$/);
+    return m ? {sm:m[1]+'-400.webp', srcset:m[1]+'-800.webp 800w, '+p+' 1600w', lg:p} : {sm:p, srcset:'', lg:p};
+  }
 
   var list = $('stoneList'), sel = $('stone');
-  STONES.forEach(function(s, i){
-    var li = document.createElement('li');
-    li.innerHTML = '<button type="button" class="sw" aria-pressed="false" data-i="'+i+'">' +
-      '<img src="'+s.img+'-400.webp" alt="" width="240" height="240" loading="lazy" decoding="async">' +
-      '<small>'+s.code+'</small><b>'+s.name+'</b>' +
-      '<span>от '+new Intl.NumberFormat('ru-RU').format(GROUP_PRICE[s.group])+' ₽/м²</span></button>';
-    list.appendChild(li);
-    var o = document.createElement('option');
-    o.value = i; o.textContent = s.code+' · '+s.name+', от '+new Intl.NumberFormat('ru-RU').format(GROUP_PRICE[s.group])+' ₽/м²';
-    sel.appendChild(o);
-  });
+  function renderPrices(){
+    var g = PRICES.stone, min = Math.min(g.g1, g.g2, g.g3, g.g4);
+    var TXT = {stone:'от '+nf(min)+' ₽/м²', sink:'от '+nf(PRICES.items.sink)+' ₽', sill:'от '+nf(PRICES.items.sill)+' ₽/пог. м'};
+    document.querySelectorAll('[data-p]').forEach(function(el){ el.textContent = TXT[el.dataset.p]; });
+    var e = document.querySelectorAll('input[name="edge"]');
+    e[0].value = PRICES.works.edge_straight; e[1].value = PRICES.works.edge_shaped;
+  }
+  function renderStones(){
+    var cur = +sel.value || 0;
+    list.innerHTML = ''; sel.innerHTML = '';
+    STONES.forEach(function(s, i){
+      var li = document.createElement('li');
+      li.innerHTML = '<button type="button" class="sw" aria-pressed="false" data-i="'+i+'">' +
+        '<img src="'+pics(s.photo).sm+'" alt="" width="240" height="240" loading="lazy" decoding="async">' +
+        '<small>'+s.code+'</small><b>'+s.name+'</b>' +
+        '<span>от '+nf(gp(s.group))+' ₽/м²</span></button>';
+      list.appendChild(li);
+      var o = document.createElement('option');
+      o.value = i; o.textContent = s.code+' · '+s.name+', от '+nf(gp(s.group))+' ₽/м²';
+      sel.appendChild(o);
+    });
+    showStone(cur < STONES.length ? cur : 0);
+  }
 
   function showStone(i){
-    var s = STONES[i];
-    $('frameImg').srcset = s.img+'-800.webp 800w, '+s.img+'-1600.webp 1600w'; $('frameImg').src = s.img+'-1600.webp'; $('frameImg').alt = s.alt;
+    var s = STONES[i], ph = pics(s.photo);
+    $('frameImg').srcset = ph.srcset; $('frameImg').src = ph.lg; $('frameImg').alt = s.alt || s.name;
     $('frameName').textContent = s.code+' · '+s.name;
-    $('frameDesc').textContent = s.desc+'. Группа '+s.group+', от '+new Intl.NumberFormat('ru-RU').format(GROUP_PRICE[s.group])+' ₽ за м².';
+    $('frameDesc').textContent = s.desc+'. Группа '+s.group+', от '+nf(gp(s.group))+' ₽ за м².';
     list.querySelectorAll('.sw').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.i == i ? 'true' : 'false'); });
     sel.value = i; calc();
   }
@@ -950,14 +971,14 @@ body.clean footer .ask{background:none;color:inherit}
       $('rcSub').textContent = 'Длина 300–9000 мм, глубина 150–1600 мм'; return null;
     }
     var s = STONES[+sel.value], th = +val('th'), edge = +val('edge'), type = val('type');
-    var area = L*D/1e6, stone = area*GROUP_PRICE[s.group]*th;
+    var area = L*D/1e6, stone = area*gp(s.group)*th;
     rows.push(['Камень '+s.code+', '+area.toLocaleString('ru-RU',{maximumFractionDigits:2})+' м²', stone]);
     var edgeLen = L/1000 + (type === 'island' ? 2*D/1000 : 0);
     rows.push(['Кромка, '+edgeLen.toLocaleString('ru-RU',{maximumFractionDigits:1})+' пог. м', edgeLen*edge]);
-    if($('sink').checked) rows.push(['Вырез под мойку', 4500]);
-    if($('hob').checked) rows.push(['Вырез под варочную', 3500]);
-    if($('drain').checked) rows.push(['Проточки для стока', 3000]);
-    if($('install').checked) rows.push(['Доставка и монтаж', 7000]);
+    if($('sink').checked) rows.push(['Вырез под мойку', PRICES.works.sink_cut]);
+    if($('hob').checked) rows.push(['Вырез под варочную', PRICES.works.hob_cut]);
+    if($('drain').checked) rows.push(['Проточки для стока', PRICES.works.drain]);
+    if($('install').checked) rows.push(['Доставка и монтаж', PRICES.works.install]);
     $('rcRows').innerHTML = rows.map(function(r){ total += r[1]; return '<li><span>'+r[0]+'</span><span>от '+fmt(r[1])+'</span></li>'; }).join('');
     $('rcTotal').textContent = 'от '+fmt(total);
     $('rcSub').textContent = TYPE_NAME[type]+' '+L+' × '+D+' мм, '+(th === 1 ? '20' : '30')+' мм';
@@ -974,7 +995,14 @@ body.clean footer .ask{background:none;color:inherit}
   $('rcSend').addEventListener('click', function(){
     var c = calc(); if(c && !$('fMsg').value) $('fMsg').value = c.type+' '+c.L+'×'+c.D+' мм, камень '+c.stone+', расчёт '+$('rcTotal').textContent;
   });
-  showStone(0);
+  renderPrices(); renderStones();
+  /* свежие цены и декоры из админки */
+  Promise.all(['data/prices.json', 'data/stones.json'].map(function(u){
+    return fetch(u, {cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error(u); return r.json(); });
+  })).then(function(d){
+    if(!d[1].stones || !d[1].stones.length) return;
+    PRICES = d[0]; STONES = d[1].stones; renderPrices(); renderStones();
+  }).catch(function(){});
 
   /* ---- Видео: грузим и включаем, только когда оно на экране ---- */
   var vid = document.querySelector('.process-photo video');

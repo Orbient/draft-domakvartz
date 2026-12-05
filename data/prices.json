@@ -1,0 +1,20 @@
+{
+  "stone": {
+    "g1": 18000,
+    "g2": 22000,
+    "g3": 23000,
+    "g4": 25000
+  },
+  "items": {
+    "sink": 28000,
+    "sill": 6000
+  },
+  "works": {
+    "edge_straight": 1200,
+    "edge_shaped": 2200,
+    "sink_cut": 4500,
+    "hob_cut": 3500,
+    "drain": 3000,
+    "install": 7000
+  }
+}

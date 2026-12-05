@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: Orbient/draft-domakvartz
+  branch: main
+  commit_messages:
+    update: "Админка: изменено «{{path}}»"
+    uploadMedia: "Админка: загружено фото «{{path}}»"
+
+# фото, загруженные через админку, сжимаются в WebP до 1600 px
+media_folder: /img/uploads
+public_folder: /img/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+singletons:
+  - name: prices
+    label: Цены
+    file: data/prices.json
+    fields:
+      - label: Камень — цена за м² по ценовым группам, ₽
+        name: stone
+        widget: object
+        fields:
+          - { label: Группа 1, name: g1, widget: number, value_type: int, min: 0 }
+          - { label: Группа 2, name: g2, widget: number, value_type: int, min: 0 }
+          - { label: Группа 3, name: g3, widget: number, value_type: int, min: 0 }
+          - { label: Группа 4, name: g4, widget: number, value_type: int, min: 0 }
+      - label: Изделия — цена «от», ₽
+        name: items
+        widget: object
+        fields:
+          - { label: Мойка из кварца, name: sink, widget: number, value_type: int, min: 0 }
+          - { label: "Подоконник, за погонный метр", name: sill, widget: number, value_type: int, min: 0 }
+      - label: Работы в калькуляторе, ₽
+        name: works
+        widget: object
+        fields:
+          - { label: "Кромка прямая, за погонный метр", name: edge_straight, widget: number, value_type: int, min: 0 }
+          - { label: "Кромка фигурная, за погонный метр", name: edge_shaped, widget: number, value_type: int, min: 0 }
+          - { label: Вырез под мойку, name: sink_cut, widget: number, value_type: int, min: 0 }
+          - { label: Вырез под варочную панель, name: hob_cut, widget: number, value_type: int, min: 0 }
+          - { label: Проточки для стока, name: drain, widget: number, value_type: int, min: 0 }
+          - { label: Доставка и монтаж, name: install, widget: number, value_type: int, min: 0 }
+
+  - name: stones
+    label: Декоры камня
+    file: data/stones.json
+    fields:
+      - label: Декоры
+        label_singular: декор
+        name: stones
+        widget: list
+        summary: "{{code}} · {{name}}"
+        thumbnail: photo
+        collapsed: true
+        fields:
+          - { label: Код декора, name: code, widget: string }
+          - { label: Название, name: name, widget: string }
+          - { label: Короткое описание, name: desc, widget: string }
+          - { label: Ценовая группа (1–4), name: group, widget: number, value_type: int, min: 1, max: 4 }
+          - { label: Фото, name: photo, widget: image, hint: "Фото изделия из этого камня. Сжимается автоматически." }
+          - { label: Что на фото (для поисковиков), name: alt, widget: string, required: false }
